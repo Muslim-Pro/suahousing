@@ -9,7 +9,7 @@ from accounts.models import Booking, HouseReport, LandlordApplication, Review, S
 from accounts.utils import tanzania_whatsapp_number
 from .models import House, Room
 
-
+# Function inayomwelekeza mwanafunzi kwny ukurasa wa malipo ya USSD ikiwa anajaribu kulipia moja kwa moja 
 def anzisha_malipo(request, house_id):
     messages.info(
         request,
@@ -19,7 +19,7 @@ def anzisha_malipo(request, house_id):
 
 
 def home(request):
-    """Ukurasa wa kukaribisha — unaoweza kuonekana bila login."""
+    # Ukurasa wa kukaribisha unaweza kuonekana bila login.
     context = {
         'total_rooms': Room.objects.filter(house__is_available=True).count(),
         'total_users': User.objects.count(),
@@ -29,7 +29,7 @@ def home(request):
 
 
 def available_rooms(request):
-    """Ukurasa wa umma wa kuonyesha nyumba na vyumba vilivyopo."""
+    # Ukurasa wa kuonyesha nyumba na vyumba vilivyopo.
     approved_landlord_applications = LandlordApplication.objects.filter(
         profile__user_id=OuterRef('landlord_id'),
         status=LandlordApplication.STATUS_APPROVED,
@@ -74,7 +74,7 @@ def available_rooms(request):
         ),
     )
     if room_filters:
-        # Exists huhakikisha aina na bei zinakutana kwenye chumba kimoja cha nyumba hiyo.
+        # Exists aina na bei zinakutana kwenye chumba kimoja cha nyumba hiyo.
         houses = houses.filter(Exists(
             visible_rooms.filter(house_id=OuterRef('pk')),
         ))

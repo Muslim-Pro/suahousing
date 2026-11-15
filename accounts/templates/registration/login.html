@@ -4,45 +4,53 @@
 
 {% block title %}Login - SUA Student Housing{% endblock %}
 
-{% block extra_css %}
-{% include 'accounts/partials/auth_shell_styles.html' %}
+{% block content %}
 <style>
+    .login-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f4f6f9;
+        padding: 20px;
+    }
+
     .login-container {
         display: flex;
         width: 100%;
         max-width: 950px;
-        background: #fff;
-        border-radius: 1.25rem;
-        box-shadow: 0 18px 48px rgba(15, 23, 42, 0.1);
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
         overflow: hidden;
     }
-    .login-wrapper {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-    }
+
+    /* Upande wa Kushoto: Sasa ni Carousel badala ya picha moja */
     .login-carousel-side {
         flex: 1.2;
         display: none;
         position: relative;
-        background: #eaf4ed;
     }
+
     .carousel, .carousel-inner, .carousel-item {
         height: 100%;
         min-height: 450px;
     }
+
     .carousel-item img {
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
+
     .login-form-side {
         flex: 1;
-        padding: 44px 38px;
+        padding: 40px 35px;
         display: flex;
         flex-direction: column;
         justify-content: center;
     }
+
     .sua-branding {
         text-align: center;
         margin-bottom: 25px;
@@ -61,10 +69,11 @@
         color: #6c757d;
         font-size: 14px;
     }
+
     .btn-sua-green {
         background-color: #006400 !important;
         border-color: #006400 !important;
-        color: #fff !important;
+        color: white !important;
         font-weight: bold;
         transition: all 0.3s ease;
     }
@@ -72,30 +81,14 @@
         background-color: #0d5c1d !important;
         border-color: #0d5c1d !important;
     }
+
     @media (min-width: 768px) {
         .login-carousel-side {
-            display: block;
-        }
-    }
-    @media (max-width: 575.98px) {
-        .login-form-side {
-            padding: 32px 24px;
+            display: block; /* Inatokea kwenye PC pekee */
         }
     }
 </style>
-{% endblock %}
 
-{% block navbar %}
-{% include 'accounts/partials/auth_navbar.html' %}
-{% endblock %}
-
-{% block page_container_class %}auth-main{% endblock %}
-
-{% block footer %}
-{% include 'accounts/partials/auth_footer.html' %}
-{% endblock %}
-
-{% block content %}
 <div class="login-wrapper">
     <div class="login-container">
         

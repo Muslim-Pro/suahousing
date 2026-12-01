@@ -3,5 +3,6 @@ venv/
 *.pyc
 __pycache__/
 db.sqlite3
+final_backup.json
 staticfiles/
 media/

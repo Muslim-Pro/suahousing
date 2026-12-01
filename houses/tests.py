@@ -263,3 +263,42 @@ class HouseDetailContactLayoutTests(TestCase):
 
         self.assertContains(response, '1 room')
         self.assertEqual(response.context['house'].room_count, 1)
+
+
+class HomePlatformStatsTests(TestCase):
+    def test_home_reads_live_counts_from_the_database(self):
+        landlord = User.objects.create_user(username='stats-landlord')
+        landlord.profile.user_type = 'landlord'
+        landlord.profile.save()
+        student = User.objects.create_user(username='stats-student')
+        house = House.objects.create(
+            landlord=landlord,
+            title='Stats House',
+            description='Counted on the home page.',
+            location='mazimbu',
+            address='Near SUA',
+            image='house_images/stats.png',
+        )
+        room = Room.objects.create(
+            house=house,
+            room_type='single',
+            price=150000,
+            room_image='room_images/stats.png',
+        )
+        Booking.objects.create(
+            student=student,
+            room=room,
+            status=Booking.STATUS_APPROVED,
+        )
+
+        response = self.client.get(reverse('home'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['total_users'], 2)
+        self.assertEqual(response.context['total_landlords'], 1)
+        self.assertEqual(response.context['total_students'], 1)
+        self.assertEqual(response.context['total_houses'], 1)
+        self.assertEqual(response.context['total_rooms'], 1)
+        self.assertEqual(response.context['total_bookings'], 1)
+        self.assertContains(response, 'Registered Users')
+        self.assertContains(response, 'Confirmed Bookings')

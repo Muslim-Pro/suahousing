@@ -69,6 +69,16 @@
         background: #eef8f2;
         border-color: #b8dfc8;
     }
+    .room-status-available {
+        background-color: #d1e7dd;
+        border: 1px solid #a3cfbb;
+        color: #146c43;
+    }
+    .room-status-booked {
+        background-color: #e2e3e5;
+        border: 1px solid #c6c7c8;
+        color: #41464b;
+    }
     .room-chip img {
         width: 56px;
         height: 56px;
@@ -95,39 +105,6 @@
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
         background: #fff;
         height: 100%;
-    }
-
-    .support-card {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: clamp(1.5rem, 4vw, 2.5rem);
-        background: #fff;
-        border: 1px solid #e7eee9;
-        border-radius: 1.25rem;
-        box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
-    }
-    .support-option {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        min-height: 52px;
-        padding: 0.75rem 1rem;
-        border: 1px solid #dce9e0;
-        border-radius: 0.75rem;
-        color: #176b43;
-        font-weight: 700;
-        text-decoration: none;
-        transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-    .support-option:hover {
-        background: #f0f8f3;
-        border-color: #198754;
-        color: #125b38;
-        transform: translateY(-2px);
-    }
-    .support-option:focus-visible {
-        outline: 3px solid rgba(25, 135, 84, 0.35);
-        outline-offset: 2px;
     }
 
     .guide-step {
@@ -179,8 +156,8 @@
         Browse live listings from landlords approved by the SUA Student Housing team. Room availability is shown for each listing.
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-        <span class="stat-pill">{{ total_houses }} Houses Open</span>
-        <span class="stat-pill">{{ total_rooms }} Rooms Listed</span>
+        <span class="stat-pill"><span data-count-up="{{ total_houses }}">{{ total_houses }}</span> Houses Open</span>
+        <span class="stat-pill"><span data-count-up="{{ total_rooms }}">{{ total_rooms }}</span> Rooms Listed</span>
         <span class="stat-pill">5 Campus Areas</span>
     </div>
     
@@ -277,10 +254,10 @@
                 <div class="p-4">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <div class="d-flex flex-wrap gap-2">
-                            <span class="badge bg-success">{{ house.get_location_display }}</span>
+                            <span class="badge bg-success"><i class="fa-solid fa-location-dot me-1" aria-hidden="true"></i>{{ house.get_location_display }}</span>
                             {% if house.verified_landlord %}<span class="badge text-bg-success"><i class="fa-solid fa-circle-check me-1" aria-hidden="true"></i>Admin-approved landlord</span>{% endif %}
                         </div>
-                        <small class="text-muted fw-semibold">{{ house.matching_rooms|length }} room{{ house.matching_rooms|length|pluralize }}</small>
+                        <small class="text-muted fw-semibold"><span data-count-up="{{ house.matching_rooms|length }}">{{ house.matching_rooms|length }}</span> room{{ house.matching_rooms|length|pluralize }}</small>
                     </div>
 
                     <h4 class="fw-bold mb-2">{{ house.title }}</h4>
@@ -304,11 +281,11 @@
                                 <div class="flex-grow-1">
                                     <div class="fw-semibold small">{{ room.get_room_type_display }}</div>
                                     {% if room.has_approved_booking %}
-                                        <span class="badge text-bg-secondary">Booked</span>
+                                        <span class="badge room-status-booked">Booked</span>
                                     {% elif room.pending_booking_count %}
                                         <span class="badge text-bg-warning">Requests pending · accepting requests</span>
                                     {% else %}
-                                        <span class="badge text-bg-success">Available</span>
+                                        <span class="badge room-status-available">Available</span>
                                     {% endif %}
                                     <div class="text-danger fw-bold">TZS {{ room.price|floatformat:0 }}</div>
                                     {% if room.description %}
@@ -370,24 +347,28 @@
     </div>
 </section>
 
-<!-- STATS BANNER (REAL DATA) -->
+<!-- STATS BANNER — data hai kutoka database -->
 <section class="py-4 mb-5 bg-success text-white rounded-4 shadow-sm reveal">
     <div class="row text-center g-4 py-3">
-        <div class="col-md-3 col-6">
-            <h2 class="display-5 fw-bold mb-0">{{ total_houses }}</h2>
+        <div class="col-6 col-md-4 col-lg">
+            <h2 class="display-5 fw-bold mb-0"><span data-count-up="{{ total_users }}">{{ total_users }}</span></h2>
+            <p class="mb-0 text-white-50">Registered Users</p>
+        </div>
+        <div class="col-6 col-md-4 col-lg">
+            <h2 class="display-5 fw-bold mb-0"><span data-count-up="{{ total_houses }}">{{ total_houses }}</span></h2>
             <p class="mb-0 text-white-50">Active Houses</p>
         </div>
-        <div class="col-md-3 col-6">
-            <h2 class="display-5 fw-bold mb-0">{{ total_rooms }}</h2>
-            <p class="mb-0 text-white-50">Listed Rooms</p>
+        <div class="col-6 col-md-4 col-lg">
+            <h2 class="display-5 fw-bold mb-0"><span data-count-up="{{ total_rooms }}">{{ total_rooms }}</span></h2>
+            <p class="mb-0 text-white-50">Rooms Still Open</p>
         </div>
-        <div class="col-md-3 col-6">
-            <h2 class="display-5 fw-bold mb-0">5</h2>
-            <p class="mb-0 text-white-50">Morogoro Areas</p>
+        <div class="col-6 col-md-4 col-lg">
+            <h2 class="display-5 fw-bold mb-0"><span data-count-up="{{ campus_areas }}">{{ campus_areas }}</span></h2>
+            <p class="mb-0 text-white-50">Campus Areas</p>
         </div>
-        <div class="col-md-3 col-6">
-            <h2 class="display-5 fw-bold mb-0">24/7</h2>
-            <p class="mb-0 text-white-50">Online Access</p>
+        <div class="col-6 col-md-4 col-lg">
+            <h2 class="display-5 fw-bold mb-0"><span data-count-up="{{ total_bookings }}">{{ total_bookings }}</span></h2>
+            <p class="mb-0 text-white-50">Confirmed Bookings</p>
         </div>
     </div>
 </section>

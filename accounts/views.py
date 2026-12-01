@@ -1,4 +1,4 @@
-import threading
+import logging
 import uuid
 from urllib.parse import urlencode
 
@@ -51,6 +51,8 @@ from .receipts import build_payment_receipt_pdf
 from .services import BookingPaymentError, initiate_booking_payment
 from .utils import tanzania_whatsapp_number
 
+logger = logging.getLogger(__name__)
+
 
 class CustomPasswordResetView(PasswordResetView):
     form_class = CustomPasswordResetForm
@@ -61,27 +63,24 @@ class CustomPasswordResetView(PasswordResetView):
     success_url = reverse_lazy('password_reset_done')
 
 
-def _send_email_background(subject, text_content, html_content, recipient_list):
-    """Tuma email nyuma ili request ya mtumiaji isingoje SMTP (Render timeout)."""
-    try:
-        msg = EmailMultiAlternatives(
-            subject,
-            text_content,
-            settings.DEFAULT_FROM_EMAIL,
-            recipient_list,
-        )
-        msg.attach_alternative(html_content, 'text/html')
-        msg.send(fail_silently=True)
-    except Exception:
-        pass
+def _send_welcome_email(subject, text_content, html_content, recipient_list):
+    """Tuma email ya kukaribisha mara moja baada ya usajili (Gmail SMTP)."""
+    msg = EmailMultiAlternatives(
+        subject,
+        text_content,
+        settings.DEFAULT_FROM_EMAIL,
+        recipient_list,
+    )
+    msg.attach_alternative(html_content, 'text/html')
+    msg.send(fail_silently=False)
 
 
 def register(request):
     if request.method == 'POST':
         form = UserRegisterForm(request.POST)
         if form.is_valid():
-            user = form.save()
-
+            user = form.save() 
+            
             username = form.cleaned_data.get('username')
             first_name = form.cleaned_data.get('first_name')
             last_name = form.cleaned_data.get('last_name')
@@ -107,23 +106,24 @@ def register(request):
                 f"SUA Student Housing Team"
             )
 
-            # Usisubiri Gmail: tuma email kwenye thread ili usajili usife 500 kwenye Render
-            threading.Thread(
-                target=_send_email_background,
-                args=(subject, text_content, html_content, [email]),
-                daemon=True,
-            ).start()
-
-            messages.success(
-                request,
-                f'Welcome {first_name}! Your account has been created successfully. You can log in now.'
-            )
+            try:
+                _send_welcome_email(subject, text_content, html_content, [email])
+                messages.success(
+                    request,
+                    f'Welcome {first_name}! Your account has been created. Check {email} for your welcome message.'
+                )
+            except Exception:
+                logger.exception('Failed to send welcome email to %s', email)
+                messages.success(
+                    request,
+                    f'Welcome {first_name}! Your account has been created successfully. You can log in now.'
+                )
             return redirect('login')
 
         # messages.error(request, 'Please correct the errors in the form before proceeding.')
     else:
         form = UserRegisterForm()
-
+        
     return render(request, 'accounts/register.html', {'form': form})
 
 

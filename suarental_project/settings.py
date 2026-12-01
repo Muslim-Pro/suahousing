@@ -106,10 +106,13 @@ if config('USE_LOCAL_DATABASE', default=False, cast=bool):
         }
     }
 else:
+    # DATABASE_URL ni connection string ya Supabase (Postgres).
+    database_url = config('DATABASE_URL')
     DATABASES = {
         'default': dj_database_url.config(
-            default=config('DATABASE_URL'),
-            conn_max_age=600
+            default=database_url,
+            conn_max_age=600,
+            ssl_require='supabase.com' in database_url,
         )
     }
 # Password validation
@@ -186,13 +189,12 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-#
 EMAIL_HOST_USER = SUPPORT_EMAIL
-EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
+# Gmail App Password (16 herufi, bila nafasi). Inaweza kubadilishwa kwa EMAIL_HOST_PASSWORD kwenye .env / Render.
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='kdlukmvcnyrneriy')
 DEFAULT_FROM_EMAIL = f'SUA Student Housing <{SUPPORT_EMAIL}>'
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
-# Zuia Gmail isishike request milele (Render ina timeout fupi)
-EMAIL_TIMEOUT = 8
+EMAIL_TIMEOUT = 20
 
 
 # kuhusu picha zilizopakiwa kwenye cloudinary

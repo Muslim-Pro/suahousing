@@ -182,7 +182,7 @@
                     <span class="student-stat-icon"><i class="fa-solid fa-house"></i></span>
                     <div>
                         <p class="text-muted small fw-semibold mb-1">Available properties</p>
-                        <p class="h3 fw-bold mb-0">{{ available_house_count }}</p>
+                        <p class="h3 fw-bold mb-0"><span data-count-up="{{ available_house_count }}">{{ available_house_count }}</span></p>
                     </div>
                 </div>
             </article>
@@ -193,7 +193,7 @@
                     <span class="student-stat-icon"><i class="fa-solid fa-door-open"></i></span>
                     <div>
                         <p class="text-muted small fw-semibold mb-1">Rooms listed</p>
-                        <p class="h3 fw-bold mb-0">{{ available_room_count }}</p>
+                        <p class="h3 fw-bold mb-0"><span data-count-up="{{ available_room_count }}">{{ available_room_count }}</span></p>
                     </div>
                 </div>
             </article>
@@ -204,7 +204,7 @@
                     <span class="student-stat-icon"><i class="fa-solid fa-calendar-check"></i></span>
                     <div>
                         <p class="text-muted small fw-semibold mb-1">Active bookings</p>
-                        <p class="h3 fw-bold mb-0">{{ active_booking_count }}</p>
+                        <p class="h3 fw-bold mb-0"><span data-count-up="{{ active_booking_count }}">{{ active_booking_count }}</span></p>
                     </div>
                 </div>
             </article>
@@ -215,7 +215,7 @@
                     <span class="student-stat-icon"><i class="fa-solid fa-heart"></i></span>
                     <div>
                         <p class="text-muted small fw-semibold mb-1">Saved properties</p>
-                        <p class="h3 fw-bold mb-0">{{ saved_house_count }}</p>
+                        <p class="h3 fw-bold mb-0"><span data-count-up="{{ saved_house_count }}">{{ saved_house_count }}</span></p>
                     </div>
                 </div>
             </article>
@@ -226,7 +226,7 @@
                     <span class="student-stat-icon"><i class="fa-regular fa-life-ring"></i></span>
                     <div>
                         <p class="text-muted small fw-semibold mb-1">Open support requests</p>
-                        <p class="h3 fw-bold mb-0">{{ open_support_request_count }}</p>
+                        <p class="h3 fw-bold mb-0"><span data-count-up="{{ open_support_request_count }}">{{ open_support_request_count }}</span></p>
                     </div>
                 </div>
             </article>
@@ -237,7 +237,7 @@
                     <span class="student-stat-icon"><i class="fa-regular fa-bell"></i></span>
                     <div>
                         <p class="text-muted small fw-semibold mb-1">Unread notifications</p>
-                        <p class="h3 fw-bold mb-0">{{ unread_notification_count }}</p>
+                        <p class="h3 fw-bold mb-0"><span data-count-up="{{ unread_notification_count }}">{{ unread_notification_count }}</span></p>
                     </div>
                 </div>
             </a>
@@ -324,7 +324,7 @@
                         <p class="text-muted small mb-3"><i class="fa-solid fa-location-dot me-1"></i>{{ house.address }}</p>
                         <div class="d-flex justify-content-between align-items-center gap-2">
                             <span class="small text-muted">
-                                {% if house.room_count == 1 %}1 room{% else %}{{ house.room_count }} rooms{% endif %}
+                                <span data-count-up="{{ house.room_count }}">{{ house.room_count }}</span> room{% if house.room_count != 1 %}s{% endif %}
                             </span>
                             {% if house.minimum_price %}
                                 <span class="small fw-bold text-success">From TZS {{ house.minimum_price }}</span>
@@ -451,7 +451,7 @@
                             Any budget
                         {% endif %}
                     </p>
-                    <span class="small fw-semibold text-success">{{ saved_search.matching_room_count }} matching room{{ saved_search.matching_room_count|pluralize }} available now</span>
+                    <span class="small fw-semibold text-success"><span data-count-up="{{ saved_search.matching_room_count }}">{{ saved_search.matching_room_count }}</span> matching room{{ saved_search.matching_room_count|pluralize }} available now</span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <a href="{{ saved_search.results_url }}" class="btn btn-sm btn-outline-success">View matches</a>
@@ -488,7 +488,7 @@
                 <p class="text-success text-uppercase fw-bold small mb-1">Applications and payment status</p>
                 <h2 class="h4 fw-bold mb-0" id="my-bookings-title">My Bookings</h2>
             </div>
-            <span class="badge rounded-pill text-bg-light">{{ pending_booking_count }} pending</span>
+            <span class="badge rounded-pill text-bg-light"><span data-count-up="{{ pending_booking_count }}">{{ pending_booking_count }}</span> pending</span>
         </div>
         <div class="d-flex flex-column gap-3">
             {% for booking in bookings %}
@@ -602,7 +602,7 @@
     <section class="mt-5" id="notifications" aria-labelledby="notifications-title">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h4 fw-bold mb-0" id="notifications-title">Notifications &amp; Recent Activity</h2>
-            {% if unread_notification_count %}<span class="badge rounded-pill text-bg-success">{{ unread_notification_count }} unread</span>{% endif %}
+            {% if unread_notification_count %}<span class="badge rounded-pill text-bg-success"><span data-count-up="{{ unread_notification_count }}">{{ unread_notification_count }}</span> unread</span>{% endif %}
         </div>
         <div class="card border-0 rounded-4 shadow-sm">
             <div class="list-group list-group-flush rounded-4">
@@ -635,7 +635,7 @@
                 <p class="text-success text-uppercase fw-bold small mb-1">We are here to help</p>
                 <h2 class="h4 fw-bold mb-0" id="help-support-title">Help &amp; Support</h2>
             </div>
-            <span class="badge rounded-pill text-bg-light">{{ open_support_request_count }} open requests</span>
+            <span class="badge rounded-pill text-bg-light"><span data-count-up="{{ open_support_request_count }}">{{ open_support_request_count }}</span> open requests</span>
         </div>
         <div class="row g-3">
             <div class="col-lg-6">

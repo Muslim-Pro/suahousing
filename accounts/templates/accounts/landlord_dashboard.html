@@ -359,7 +359,7 @@
             </a>
             <a class="nav-link" href="{% url 'landlord_dashboard' %}#landlord-notifications" aria-label="Notifications" title="Notifications">
                 <i class="fa-regular fa-bell me-2" aria-hidden="true"></i><span class="sidebar-label">Notifications</span>
-                {% if unread_notification_count %}<span class="badge text-bg-warning ms-auto sidebar-status">{{ unread_notification_count }}</span>{% endif %}
+                {% if unread_notification_count %}<span class="badge text-bg-warning ms-auto sidebar-status"><span data-count-up="{{ unread_notification_count }}">{{ unread_notification_count }}</span></span>{% endif %}
             </a>
             <a class="nav-link" href="{% url 'landlord_dashboard' %}#payments" aria-label="Payments" title="Payments">
                 <i class="fa-solid fa-money-bill-wave me-2" aria-hidden="true"></i><span class="sidebar-label">Payments</span>
@@ -392,7 +392,7 @@
         <section class="card border-0 shadow-sm rounded-4 mb-4 dashboard-section" id="landlord-notifications" aria-labelledby="landlord-notifications-title">
             <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
                 <h2 class="h5 fw-bold mb-0" id="landlord-notifications-title">Notifications</h2>
-                {% if unread_notification_count %}<span class="badge rounded-pill text-bg-success">{{ unread_notification_count }} unread</span>{% endif %}
+                {% if unread_notification_count %}<span class="badge rounded-pill text-bg-success"><span data-count-up="{{ unread_notification_count }}">{{ unread_notification_count }}</span> unread</span>{% endif %}
             </div>
             <div class="list-group list-group-flush">
                 {% for notification in notifications %}
@@ -423,7 +423,7 @@
                     <div class="card-body d-flex justify-content-between align-items-center">
                         <div>
                             <p class="text-muted small mb-1">Total properties</p>
-                            <p class="h3 fw-bold mb-0">{{ total_properties }}</p>
+                            <p class="h3 fw-bold mb-0"><span data-count-up="{{ total_properties }}">{{ total_properties }}</span></p>
                             <span class="text-muted small">All your listings</span>
                         </div>
                         <span class="stat-icon bg-success bg-opacity-10 text-success"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
@@ -435,7 +435,7 @@
                     <div class="card-body d-flex justify-content-between align-items-center">
                         <div>
                             <p class="text-muted small mb-1">Rooms in available properties</p>
-                            <p class="h3 fw-bold mb-0">{{ available_property_rooms }}</p>
+                            <p class="h3 fw-bold mb-0"><span data-count-up="{{ available_property_rooms }}">{{ available_property_rooms }}</span></p>
                             <span class="text-muted small">Properties marked available</span>
                         </div>
                         <span class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="fa-solid fa-door-open" aria-hidden="true"></i></span>
@@ -447,7 +447,7 @@
                     <div class="card-body d-flex justify-content-between align-items-center">
                         <div>
                             <p class="text-muted small mb-1">Rooms in unavailable properties</p>
-                            <p class="h3 fw-bold mb-0">{{ unavailable_property_rooms }}</p>
+                            <p class="h3 fw-bold mb-0"><span data-count-up="{{ unavailable_property_rooms }}">{{ unavailable_property_rooms }}</span></p>
                             <span class="text-muted small">Properties marked unavailable</span>
                         </div>
                         <span class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-bed" aria-hidden="true"></i></span>
@@ -459,7 +459,7 @@
                     <div class="card-body d-flex justify-content-between align-items-center">
                         <div>
                             <p class="text-muted small mb-1">Pending booking requests</p>
-                            <p class="h3 fw-bold mb-0">{{ pending_booking_count }}</p>
+                            <p class="h3 fw-bold mb-0"><span data-count-up="{{ pending_booking_count }}">{{ pending_booking_count }}</span></p>
                             <span class="text-muted small">Waiting for your review</span>
                         </div>
                         <span class="stat-icon bg-info bg-opacity-10 text-info"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i></span>
@@ -471,7 +471,7 @@
                     <div class="card-body d-flex justify-content-between align-items-center">
                         <div>
                             <p class="text-muted small mb-1">Unread messages</p>
-                            <p class="h3 fw-bold mb-0">{{ unread_message_count }}</p>
+                            <p class="h3 fw-bold mb-0"><span data-count-up="{{ unread_message_count }}">{{ unread_message_count }}</span></p>
                             <span class="text-muted small">From students</span>
                         </div>
                         <span class="stat-icon bg-success bg-opacity-10 text-success"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
@@ -483,7 +483,7 @@
                     <div class="card-body d-flex justify-content-between align-items-center">
                         <div>
                             <p class="text-muted small mb-1">Payments to confirm</p>
-                            <p class="h3 fw-bold mb-0">{{ pending_payment_confirmation_count }}</p>
+                            <p class="h3 fw-bold mb-0"><span data-count-up="{{ pending_payment_confirmation_count }}">{{ pending_payment_confirmation_count }}</span></p>
                             <span class="text-muted small">USSD requests awaiting review</span>
                         </div>
                         <span class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i></span>
@@ -527,7 +527,7 @@
                                     </div>
                                 </td>
                                 <td>{{ house.get_location_display }}</td>
-                                <td>{{ house.rooms.count }}</td>
+                                <td><span data-count-up="{{ house.rooms.count }}">{{ house.rooms.count }}</span></td>
                                 <td>
                                     {% if house.is_available %}
                                         <span class="badge rounded-pill bg-success">Available</span>
@@ -569,9 +569,9 @@
             <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
                 <div>
                     <h2 class="h5 fw-bold mb-1">Booking requests</h2>
-                    <p class="text-muted small mb-0">{{ pending_booking_count }} requests need your review.</p>
+                    <p class="text-muted small mb-0"><span data-count-up="{{ pending_booking_count }}">{{ pending_booking_count }}</span> requests need your review.</p>
                 </div>
-                <span class="feature-status">{{ pending_booking_count }} pending</span>
+                <span class="feature-status"><span data-count-up="{{ pending_booking_count }}">{{ pending_booking_count }}</span> pending</span>
             </div>
             <div class="card-body px-4 pb-4">
                 <div class="d-flex flex-column gap-3">

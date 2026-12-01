@@ -177,7 +177,7 @@
                     <i class="fa-solid fa-door-open me-2" aria-hidden="true"></i>Rooms listed
                 </span>
                 <span class="badge bg-success rounded-pill fs-6">
-                    {{ house.room_count }} {% if house.room_count == 1 %}room{% else %}rooms{% endif %}
+                    <span data-count-up="{{ house.room_count }}">{{ house.room_count }}</span> {% if house.room_count == 1 %}room{% else %}rooms{% endif %}
                 </span>
             </div>
             <hr>
@@ -332,7 +332,7 @@
             <h2 class="h4 fw-bold mb-0" id="reviews-title">Student reviews</h2>
         </div>
         {% if review_summary.count %}
-            <span class="badge text-bg-success"><i class="fa-solid fa-star me-1" aria-hidden="true"></i>{{ review_summary.average|floatformat:1 }} / 5 · {{ review_summary.count }} review{{ review_summary.count|pluralize }}</span>
+            <span class="badge text-bg-success"><i class="fa-solid fa-star me-1" aria-hidden="true"></i>{{ review_summary.average|floatformat:1 }} / 5 · <span data-count-up="{{ review_summary.count }}">{{ review_summary.count }}</span> review{{ review_summary.count|pluralize }}</span>
         {% else %}
             <span class="small text-muted">No reviews yet</span>
         {% endif %}

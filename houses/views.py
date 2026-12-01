@@ -1,6 +1,5 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.models import User
 from django.db.models import Avg, Count, Exists, Min, OuterRef, Prefetch, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -8,6 +7,7 @@ from accounts.forms import HouseReportForm
 from accounts.models import Booking, HouseReport, LandlordApplication, Review, SavedHouse
 from accounts.utils import tanzania_whatsapp_number
 from .models import House, Room
+from .stats import get_platform_stats
 
 # Function inayomwelekeza mwanafunzi kwny ukurasa wa malipo ya USSD ikiwa anajaribu kulipia moja kwa moja 
 def anzisha_malipo(request, house_id):
@@ -19,13 +19,8 @@ def anzisha_malipo(request, house_id):
 
 
 def home(request):
-    # Ukurasa wa kukaribisha unaweza kuonekana bila login.
-    context = {
-        'total_rooms': Room.objects.filter(house__is_available=True).count(),
-        'total_users': User.objects.count(),
-        'total_houses': House.objects.filter(is_available=True).count(),
-    }
-    return render(request, 'houses/home.html', context)
+    # Takwimu zinasomwa moja kwa moja kutoka database (Supabase).
+    return render(request, 'houses/home.html', get_platform_stats())
 
 
 def available_rooms(request):
@@ -83,8 +78,8 @@ def available_rooms(request):
         Prefetch('rooms', queryset=visible_rooms, to_attr='matching_rooms'),
     )
 
-    total_houses = House.objects.filter(is_available=True).count()
-    total_rooms = Room.objects.filter(house__is_available=True).exclude(
+    stats = get_platform_stats()
+    available_room_count = Room.objects.filter(house__is_available=True).exclude(
         booking_requests__status=Booking.STATUS_APPROVED,
     ).distinct().count()
     locations = House.LOCATION_CHOICES
@@ -97,8 +92,8 @@ def available_rooms(request):
         'selected_room_type': selected_room_type,
         'min_price': min_price,
         'max_price': max_price,
-        'total_houses': total_houses,
-        'total_rooms': total_rooms,
+        **stats,
+        'total_rooms': available_room_count,
     }
     return render(request, 'houses/available_rooms.html', context)
 
